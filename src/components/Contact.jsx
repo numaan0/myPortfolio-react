@@ -48,7 +48,7 @@ const contact = () => {
     return (
         <div
           name="contact"
-          className="w-full  bg-gradient-to-b from-black to-gray-800 p-4 text-white h-full"
+          className="relative w-full bg-black/45 p-4 text-white h-full backdrop-blur-[1px]"
         >
           <div className="flex flex-col p-4 justify-center max-w-screen-lg mx-auto mt-16 h-full">
             <div className="mt-1">

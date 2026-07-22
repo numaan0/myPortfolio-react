@@ -1,4 +1,5 @@
-import React from 'react';
+import React from "react";
+import { motion } from "framer-motion";
 import html from "../assets/html.png";
 import css from "../assets/css.png";
 import javascript from "../assets/javascript.png";
@@ -10,88 +11,149 @@ import github from "../assets/github.png";
 import tailwind from "../assets/tailwind.png";
 
 const Skills = () => {
-  const techs=[
+  const capabilityGroups = [
     {
-      id: 1,
-      src: html,
-      title: 'HTML',
-      style: 'shadow-orange-500'
-    },{
-      id: 2,
-      src: css,
-      title: 'CSS',
-      style: 'shadow-blue-500'
+      title: "AI Engineering",
+      eyebrow: "Current Focus",
+      items: [
+        "AI Agents",
+        "Agentic Workflows",
+        "LLM Integrations",
+        "Prompt Engineering",
+        "Developer Productivity",
+        "Multi-Agent Systems",
+      ],
     },
     {
-      id: 3,
-      src: django,
-      title: 'Python Django',
-      style: 'shadow-green-500'
+      title: "Backend",
+      eyebrow: "Systems",
+      items: [
+        "FastAPI",
+        "Flask",
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "REST APIs",
+        "WebSockets",
+        "Authentication",
+        "Recommendation Systems",
+      ],
     },
     {
-      id: 4,
-      src: pythonlogo,
-      title: 'Python',
-      style: 'shadow-yellow-500'
+      title: "Frontend",
+      eyebrow: "Interfaces",
+      items: ["React", "TypeScript", "Tailwind CSS", "Material UI", "PWAs"],
     },
-    
     {
-      id: 5,
-      src: javascript,
-      title: 'javaScript',
-      style: 'shadow-yellow-500'
-    },{
-      id: 6,
-      src: reactImage,
-      title: 'React',
-      style: 'shadow-blue-500'
-    },{
-      id: 7,
-      src: tailwind,
-      title: 'Tailwind',
-      style: 'shadow-sky-500'
-    },{
-      id: 8,
-      src: bootstrap,
-      title: 'Bootstrap',
-      style: 'shadow-purple-500'
-      
-    },{
-      id: 9,
-      src: github,
-      title: 'GitHub',
-      style: 'shadow-gray-500'
-    }
-  ]
+      title: "Cloud",
+      eyebrow: "Infrastructure",
+      items: [
+        "AWS",
+        "EC2",
+        "S3",
+        "CloudFront",
+        "Elastic Beanstalk",
+        "Route53",
+        "Docker",
+      ],
+    },
+  ];
 
+  const techs = [
+    { id: 1, src: pythonlogo, title: "Python" },
+    { id: 2, src: django, title: "Django" },
+    { id: 3, src: reactImage, title: "React" },
+    { id: 4, src: tailwind, title: "Tailwind" },
+    { id: 5, src: javascript, title: "JavaScript" },
+    { id: 6, src: html, title: "HTML" },
+    { id: 7, src: css, title: "CSS" },
+    { id: 8, src: bootstrap, title: "Bootstrap" },
+    { id: 9, src: github, title: "GitHub" },
+  ];
 
   return (
-    <div
-      name="experience"
-      className="bg-gradient-to-b from-gray-800 to-black w-full md:h-screen lg:h-screen"
+    <section
+      name="skills"
+      className="relative w-full bg-black/55 py-24 text-white backdrop-blur-[1px]"
     >
-      <div className="max-w-screen-lg mx-auto p-4 flex flex-col justify-center w-full text-white">
-        <div className='mt-4'>
-          <p className="text-4xl font-bold border-b-4 border-gray-500 p-2 inline">
-            Skills
+      <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-10 px-5 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl"
+        >
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-webCyan">
+            Current Focus
           </p>
-          <p className="py-6">Some of the technologies I've worked with</p>
-        </div>
+          <h2 className="inline text-4xl font-black text-white sm:text-5xl">
+            Skills across the full stack.
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-300">
+            I work across AI engineering, backend systems, frontend experiences,
+            and cloud infrastructure to build products with real operational
+            depth.
+          </p>
+          <div className="mt-4 h-1 w-28 bg-gradient-to-r from-spiderRed to-webCyan" />
+        </motion.div>
 
-        <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-8 text-center py-8 px-12 sm:px-0">
-          {techs.map(({ id, src, title, style }) => (
-            <div
-              key={id}
-              className={`shadow-md hover:scale-105 duration-500 py-2 rounded-lg ${style}`}
+        <div className="grid gap-5 md:grid-cols-2">
+          {capabilityGroups.map(({ title, eyebrow, items }, index) => (
+            <motion.article
+              key={title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.62,
+                delay: index * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] p-6 shadow-2xl shadow-black/30 transition duration-300 hover:-translate-y-1 hover:border-webCyan/40 hover:bg-white/[0.055]"
             >
-              <img src={src} alt="" className="w-20 mx-auto" />
-              <p className="mt-4">{title}</p>
-            </div>
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-spiderRed via-webCyan to-transparent opacity-70" />
+              <div className="absolute right-4 top-4 h-16 w-16 rounded-full bg-webCyan/10 blur-2xl transition duration-300 group-hover:bg-spiderRed/20" />
+
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-spiderRed">
+                {eyebrow}
+              </p>
+              <h3 className="mt-3 text-2xl font-bold text-white">{title}</h3>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-white/10 bg-spiderDark/70 px-3 py-2 text-sm font-medium text-gray-200 transition duration-300 group-hover:border-white/20"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 gap-4 pt-2 text-center sm:grid-cols-3 lg:grid-cols-9"
+        >
+          {techs.map(({ id, src, title }) => (
+            <div
+              key={id}
+              className="rounded-lg border border-white/10 bg-white/[0.035] px-3 py-4 shadow-[0_0_22px_rgba(0,0,0,0.22)] transition duration-300 hover:-translate-y-1 hover:border-webCyan/40 hover:shadow-[0_0_28px_rgba(0,240,255,0.12)]"
+            >
+              <img src={src} alt={title} className="mx-auto h-12 w-12 object-contain" />
+              <p className="mt-3 text-sm font-semibold text-gray-200">{title}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 
-export default Skills
+export default Skills;
