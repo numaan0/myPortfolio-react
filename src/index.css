@@ -11,6 +11,15 @@
 }
 
 @layer utilities {
+  .nav-link-active {
+    color: #fff;
+  }
+
+  .nav-link-active .nav-link-underline {
+    transform: scaleX(1);
+    background: linear-gradient(90deg, #e11d2e, #00f0ff);
+  }
+
   .spider-verse-backdrop {
     --mouse-x: 50vw;
     --mouse-y: 20vh;

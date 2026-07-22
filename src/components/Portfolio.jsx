@@ -1,7 +1,47 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import AITripPlanner from "../assets/portfolio/AITripPlanner.jpg";
 import proofMint from "../assets/portfolio/proofmint.jpg";
+
+const TiltCard = ({ children, className, ...props }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const cardRef = useRef(null);
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const springRotateX = useSpring(rotateX, { stiffness: 220, damping: 22 });
+  const springRotateY = useSpring(rotateY, { stiffness: 220, damping: 22 });
+
+  const handlePointerMove = (event) => {
+    if (shouldReduceMotion || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    rotateY.set(px * 8);
+    rotateX.set(py * -8);
+  };
+
+  const handlePointerLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
+  return (
+    <motion.article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={
+        shouldReduceMotion
+          ? undefined
+          : { rotateX: springRotateX, rotateY: springRotateY, transformPerspective: 1000 }
+      }
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.article>
+  );
+};
 
 const Portfolio = () => {
   const projects = [
@@ -75,7 +115,7 @@ const Portfolio = () => {
               codeLink,
               label = "AI Product",
             }) => (
-              <motion.article
+              <TiltCard
                 key={id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -150,7 +190,7 @@ const Portfolio = () => {
                     </a>
                   </div>
                 </div>
-              </motion.article>
+              </TiltCard>
             )
           )}
         </div>

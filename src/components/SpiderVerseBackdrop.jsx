@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 
 const webNodes = [
   { id: 1, left: "9%", top: "18%", size: "h-2 w-2", delay: "0s" },
@@ -12,6 +13,10 @@ const webNodes = [
 const SpiderVerseBackdrop = () => {
   const backdropRef = useRef(null);
   const frameRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const cityY = useTransform(scrollY, [0, 2400], [0, -80]);
+  const webY = useTransform(scrollY, [0, 2400], [0, 60]);
 
   useEffect(() => {
     const backdrop = backdropRef.current;
@@ -49,8 +54,14 @@ const SpiderVerseBackdrop = () => {
       aria-hidden="true"
     >
       <div className="spider-verse-base absolute inset-0" />
-      <div className="spider-verse-city absolute inset-x-0 bottom-0 h-1/2" />
-      <div className="spider-verse-web absolute inset-0" />
+      <motion.div
+        className="spider-verse-city absolute inset-x-0 bottom-0 h-1/2"
+        style={shouldReduceMotion ? undefined : { y: cityY }}
+      />
+      <motion.div
+        className="spider-verse-web absolute inset-0"
+        style={shouldReduceMotion ? undefined : { y: webY }}
+      />
       <div className="spider-verse-scan absolute inset-0" />
       <div className="spider-verse-cursor absolute inset-0" />
 
