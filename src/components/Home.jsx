@@ -12,6 +12,7 @@ import { Link } from "react-scroll";
 import HeroImage from "../assets/heroImage.png";
 import MagneticButton from "./MagneticButton";
 import HeroSkyline from "./HeroSkyline";
+import SpiderHero from "./SpiderHero";
 
 const Home = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -86,6 +87,7 @@ const Home = () => {
         aria-hidden="true"
       />
       <HeroSkyline />
+      <SpiderHero />
       <motion.div
         className="hero-red-bloom absolute left-[-12rem] top-12 h-80 w-80 rounded-full blur-3xl"
         animate={shouldReduceMotion ? undefined : { x: [0, 24, 0], y: [0, -18, 0] }}
@@ -170,7 +172,7 @@ const Home = () => {
 
         <motion.div
           variants={item}
-          className="relative flex flex-1 items-center justify-center p-3"
+          className="relative hidden flex-1 items-center justify-center p-3"
         >
           <motion.div
             className="absolute h-[18rem] w-[18rem] rounded-full border border-webCyan/20 shadow-[0_0_80px_rgba(0,240,255,0.18)] sm:h-[24rem] sm:w-[24rem]"

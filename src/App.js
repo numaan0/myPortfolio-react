@@ -10,6 +10,8 @@ import Contact from "./components/Contact";
 import SpiderVerseBackdrop from "./components/SpiderVerseBackdrop";
 import ScrollProgress from "./components/ScrollProgress";
 import CinematicIntro from "./components/CinematicIntro";
+import SpiderCursor from "./components/SpiderCursor";
+import WebClickBurst from "./components/WebClickBurst";
 
 const INTRO_SESSION_KEY = "numan-portfolio-intro-seen";
 
@@ -52,6 +54,8 @@ function App() {
       </AnimatePresence>
       <ScrollProgress />
       <SpiderVerseBackdrop />
+      <SpiderCursor />
+      <WebClickBurst />
       <NavBar />
       <main className="relative z-10">
         <Home />

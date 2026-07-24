@@ -101,6 +101,11 @@
     background: rgba(0, 240, 255, 0.2);
   }
 
+  .spider-cursor-active,
+  .spider-cursor-active * {
+    cursor: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .spider-verse-scan,
     .spider-verse-node,
